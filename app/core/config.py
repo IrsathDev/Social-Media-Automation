@@ -36,11 +36,11 @@ class Settings(BaseSettings):
     admin_password: str = "change-me"
     secret_key: str = "change-me"
 
-    linkedin_access_token: str = "77w6pd33nhgmow"
-    linkedin_author_urn: str = "WPL_AP1.GVDVIvU8PB8U8bwk.3X6rVw=="
+    linkedin_access_token: str = "change-me"
+    linkedin_author_urn: str = "change-me"
 
-    facebook_access_token: str = "EAAVblODp7PkBQT8QDyEIZASiiWU9bKTV2sdeuvZBFHONWcKotZCN09ZChWDcJvB33QtqZAvzQk15YZALGE6RZCleVNGkURMOvYd2ln8iNlY7opPwuW7s53ZBFe93ZB9gqgcZA28gPldUf58kuicXQGtFzS6tVf6Pwq4BQobtI84QOHrMCMjhH2wSnq6I9szrVnq5wo0yTff22jGSUNoOH4YBZCdxEcdzsktAng3QO5JCVrb0C5jWXzXw1H3KdAZD"
-    facebook_page_id: str = "61578564969397"
+    facebook_access_token: str = "change-me"
+    facebook_page_id: str = "change-me"
 
     instagram_access_token: str = ""
     instagram_account_id: str = ""
@@ -48,9 +48,9 @@ class Settings(BaseSettings):
     make_webhook_url: str = ""
     twitter_bearer_token: str = ""
 
-    cloudinary_cloud_name: str = "Root_KSA"
-    cloudinary_api_key: str = "773397974525553"
-    cloudinary_api_secret: str = "9VbE9oorb35pNac9QJV60TXkPQE"
+    cloudinary_cloud_name: str = "change-me"
+    cloudinary_api_key: str = "change-me"
+    cloudinary_api_secret: str = "change-me"
 
     @field_validator("data_dir", "log_dir", "content_dir", "images_dir", "videos_dir")
     @classmethod
