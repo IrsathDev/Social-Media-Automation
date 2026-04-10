@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    container_name: social-automation-app
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+      - ./logs:/app/logs
+      - ./content:/app/content
+    restart: unless-stopped

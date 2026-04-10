@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ post.title or post.post_id }}</h1>
+    <div class="text-muted mono">{{ post.post_id }}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="/posts/{{ post.id }}/edit">Edit</a>
+    <form method="post" action="/posts/{{ post.id }}/run">
+      <button class="btn btn-success" type="submit">Run Now</button>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card p-4 mb-3">
+      <h2 class="h5">Content</h2>
+      <p class="mb-2"><strong>Platforms:</strong> {{ post.platforms | join(", ") }}</p>
+      <p class="mb-2"><strong>Type:</strong> {{ post.post_type }}</p>
+      <p class="mb-2"><strong>Scheduled:</strong> {{ post.scheduled_datetime }}</p>
+      <p class="mb-2"><strong>Status:</strong> {{ post.status }}</p>
+      <p class="mb-2"><strong>Posted:</strong> {{ "Yes" if post.posted else "No" }}</p>
+      <hr>
+      <p style="white-space: pre-wrap">{{ post.caption }}</p>
+      <p style="white-space: pre-wrap">{{ post.hashtags }}</p>
+      {% if post.media_path %}<p><strong>Media:</strong> {{ post.media_path }}</p>{% endif %}
+    </div>
+
+    <div class="card p-4">
+      <h2 class="h5">Platform Results</h2>
+      <pre class="mb-0">{{ post.platform_results | tojson(indent=2) }}</pre>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card p-4 mb-3">
+      <h2 class="h5">Actions</h2>
+      <form method="post" action="/posts/{{ post.id }}/toggle-posted" class="mb-2">
+        <button class="btn btn-outline-secondary w-100" type="submit">Toggle Posted/Unposted</button>
+      </form>
+      <form method="post" action="/posts/{{ post.id }}/delete" onsubmit="return confirm('Delete this post?')">
+        <button class="btn btn-danger w-100" type="submit">Delete</button>
+      </form>
+    </div>
+
+    <div class="card p-4">
+      <h2 class="h5">Attempts</h2>
+      {% for attempt in post.attempts %}
+        <div class="border rounded p-2 mb-2">
+          <div><strong>{{ attempt.platform }}</strong> — {{ "Success" if attempt.success else "Failed" }}</div>
+          <div class="text-muted small">{{ attempt.created_at }}</div>
+          {% if attempt.error %}<div class="small text-danger">{{ attempt.error }}</div>{% endif %}
+          {% if attempt.url %}<div class="small">{{ attempt.url }}</div>{% endif %}
+        </div>
+      {% else %}
+        <div class="text-muted">No attempts yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

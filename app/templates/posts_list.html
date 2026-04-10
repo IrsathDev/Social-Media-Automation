@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-1">Scheduled Posts</h1>
+    <div class="text-muted">Manage posts without touching CSV files</div>
+  </div>
+  <a class="btn btn-primary" href="/posts/new">Create Post</a>
+</div>
+
+<form class="card p-3 mb-3" method="get">
+  <div class="row g-2">
+    <div class="col-md-3"><input class="form-control" name="platform" placeholder="platform" value="{{ filters.platform or '' }}"></div>
+    <div class="col-md-2"><input class="form-control" name="status" placeholder="status" value="{{ filters.status or '' }}"></div>
+    <div class="col-md-2"><input class="form-control" name="posted" placeholder="posted true/false" value="{{ filters.posted if filters.posted is not none else '' }}"></div>
+    <div class="col-md-3"><input class="form-control" name="search" placeholder="search" value="{{ filters.search or '' }}"></div>
+    <div class="col-md-2"><button class="btn btn-outline-secondary w-100">Filter</button></div>
+  </div>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Post ID</th>
+          <th>Title</th>
+          <th>Platforms</th>
+          <th>Schedule</th>
+          <th>Status</th>
+          <th>Posted</th>
+          <th>Retries</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for post in posts %}
+        <tr>
+          <td class="mono">{{ post.post_id }}</td>
+          <td>{{ post.title or "—" }}</td>
+          <td>{{ post.platforms | join(", ") }}</td>
+          <td>{{ post.scheduled_datetime }}</td>
+          <td><span class="badge badge-soft">{{ post.status }}</span></td>
+          <td>{{ "Yes" if post.posted else "No" }}</td>
+          <td>{{ post.retry_count }}</td>
+          <td><a class="btn btn-sm btn-outline-primary" href="/posts/{{ post.id }}">Open</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="text-center text-muted py-4">No posts found</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
